@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPredict Pro - Prediction Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0">StockPredict Pro</h1>
+            <nav>
+                <a href="{% url  'home'%}" class="text-white me-3">Home</a>
+                <a href="prediction.html" class="text-white">View Predictions</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">Enter Stock Prediction Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Provide the required metrics to generate or analyze stock predictions. All fields are optional but recommended for accurate results.</p>
+                        <form action=" " method="post">  <!-- Adjust action to your backend endpoint -->
+                            {% csrf_token%}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="open" class="form-label">Open</label>
+                                        <input type="number" step="0.01" class="form-control" id="open" name="open" placeholder="e.g., 150.25">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="close" class="form-label">Close</label>
+                                        <input type="number" step="0.01" class="form-control" id="close" name="close" placeholder="e.g., 152.10">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="high" class="form-label">High</label>
+                                        <input type="number" step="0.01" class="form-control" id="high" name="high" placeholder="e.g., 153.50">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="low" class="form-label">Low</label>
+                                        <input type="number" step="0.01" class="form-control" id="low" name="low" placeholder="e.g., 149.80">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="volume" class="form-label">Volume</label>
+                                        <input type="number" class="form-control" id="volume" name="volume" placeholder="e.g., 50000000">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="rsi" class="form-label">RSI</label>
+                                        <input type="number" step="0.1" class="form-control" id="rsi" name="rsi" placeholder="e.g., 65.4">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="macd" class="form-label">MACD</label>
+                                        <input type="number" step="0.01" class="form-control" id="macd" name="macd" placeholder="e.g., 1.25">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="bollinger_upper" class="form-label">Bollinger Upper</label>
+                                        <input type="number" step="0.01" class="form-control" id="bollinger_upper" name="bollinger_upper" placeholder="e.g., 155.00">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="bollinger_lower" class="form-label">Bollinger Lower</label>
+                                        <input type="number" step="0.01" class="form-control" id="bollinger_lower" name="bollinger_lower" placeholder="e.g., 148.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="sentiment_score" class="form-label">Sentiment Score</label>
+                                        <input type="number" step="0.01" min="0" max="1" class="form-control" id="sentiment_score" name="sentiment_score" placeholder="e.g., 0.75">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 mt-3" onclick="call()">Submit Prediction Data</button>
+                        </form>
+                    </div>
+                    <p id="h">predicted is {{result}}</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 StockPredict Pro. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+      function call(){
+
+        alert(<h4>{{result}}</h4>)
+      }
+    </script>
+</body>
+</html>

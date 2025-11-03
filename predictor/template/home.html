@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPredict Pro - Advanced Stock Price Forecasting</title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    
+</head>
+<body>
+    <header>
+        <h1>StockPredict Pro</h1>
+        <nav>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Unlock the Future of Stock Markets</h2>
+        <p>Leverage cutting-edge AI and machine learning for accurate stock price predictions and insights.</p>
+        <a href="{% url 'predict' %}" class="btn">Learn More</a>
+    </section>
+
+    <section id="features" class="features">
+        <h3>Why Choose StockPredict Pro?</h3>
+        <div class="feature-grid">
+            <div class="feature">
+                <h4>Advanced Algorithms</h4>
+                <p>Utilize state-of-the-art machine learning models trained on vast historical data for precise forecasts.</p>
+            </div>
+            <div class="feature">
+                <h4>Real-Time Insights</h4>
+                <p>Access up-to-the-minute market analysis and trends to inform your investment decisions.</p>
+            </div>
+            <div class="feature">
+                <h4>User-Friendly Interface</h4>
+                <p>Navigate intuitive dashboards and reports designed for both beginners and experts.</p>
+            </div>
+            <div class="feature">
+                <h4>Customizable Alerts</h4>
+                <p>Set personalized notifications for price movements and market events.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h3>About Us</h3>
+        <p>StockPredict Pro is a leading platform dedicated to empowering investors with data-driven stock price predictions. Our team of financial analysts and data scientists combines decades of experience with innovative technology to provide reliable forecasts. Whether you're a seasoned trader or just starting out, our tools help you make informed decisions in the volatile world of stock markets. We prioritize accuracy, transparency, and user trust in all our services.</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 StockPredict Pro. All rights reserved. | <a href="#contact" style="color: white;">Contact Us</a></p>
+    </footer>
+</body>
+</html>
